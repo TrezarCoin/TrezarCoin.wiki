@@ -164,3 +164,29 @@ Save and close.
 `make`
    
  
+## 4.3 – Make a Trezarcoin-qt Desktop Shortcut
+
+Make a new blank shortcut file on your desktop.
+
+`nano /home/pi/Desktop/trezarcoin-qt.desktop`
+
+
+And then add the following:
+
+```
+
+[Desktop Entry]
+Name=Trezarcoin-QT
+Comment=Trezarcoin Core GUI
+Exec=env LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/BerkeleyDB.4.8/lib: :/home/pi/openssl/lib" /home/pi/trezarcoin/trezarcoin-qt
+Type=Application
+Encoding=UTF-8
+Terminal=false
+Categories=None;
+
+```
+Save and close.
+
+
+Finally, double click the new shortcut on your Desktop to run Trezarcoin-qt!
+
