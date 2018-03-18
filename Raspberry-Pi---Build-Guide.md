@@ -14,27 +14,18 @@ Start by either connecting to your rPi3 via SSH or open your Terminal App if you
 For this guide we are using Raspbian 9 (stretch)
 We can verify our version with the below command:
 
-
-`pi@rpi:~ $ cat /etc/os-release`
-
-`PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"`
-
-`NAME="Raspbian GNU/Linux"`
-
-`VERSION_ID="9"`
-
-`VERSION="9 (stretch)"`
-
-`ID=raspbian`
-
-`ID_LIKE=debian`
-
-`HOME_URL="http://www.raspbian.org/"`
-
-`SUPPORT_URL="http://www.raspbian.org/RaspbianForums"`
-
-`BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"`
-
+```
+pi@rpi:~ $ cat /etc/os-release
+PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
+NAME="Raspbian GNU/Linux"
+VERSION_ID="9"
+VERSION="9 (stretch)"
+ID=raspbian
+ID_LIKE=debian
+HOME_URL="http://www.raspbian.org/"
+SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
+BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+```
 The above output shows we are running Raspbian 9 (stretch)
 
 Next, we start with a basic upgrade of what we currently have installed on the rPi3
@@ -97,18 +88,79 @@ Now we can download the specific OpenSSL source code from our jessie-backports l
 
 `sudo make install`
 
-
-
 You should now have your OpenSSL build in the below directory: 
 
 `/home/pi/openssl `
 
-inside you should have the following sub-directories:
-
-`drwxr-xr-x 3 root root 4.0K Mar  3 11:17 include`
-`drwxr-xr-x 5 root root 4.0K Mar  3 11:17 ssl`
-`drwxr-xr-x 2 root root 4.0K Mar  3 11:17 bin`
-`drwxr-xr-x 4 root root 4.0K Mar  3 11:17 lib`
 
 
+# 3 – Building BerkeleyDB from source
 
+The official Trezarcoin-qt/Trezarcoind binaries from Trezarcoin.com use BerkeleyDB 4.8 so we’ll use that as well and need to build it from source.
+
+
+`cd ~`
+
+`cd deps`
+
+`wget http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz`
+
+`tar -xzvf db-4.8.30.tar.gz db-4.8.30`
+
+`cd db-4.8.30/build_unix/`
+
+`../dist/configure --enable-cxx --enable-shared`
+
+`sudo make`
+
+`sudo make install`
+
+
+When it’s finished installed you should see a final output like the below: 
+
+```
+Libraries have been installed in:
+
+  /usr/local/BerkeleyDB.4.8/lib
+```  
+   
+   
+# 4 – Building Trezarcoin-qt
+
+
+## 4.1 – Trezarcoin dependencies 
+
+We need to install some Trezarcoin dependencies first.
+
+`sudo apt-get -y install qt4-qmake libqt4-dev build-essential libevent-dev libtool libboost-all-dev libminiupnpc-dev libqrencode-dev git`
+
+   
+
+
+## 4.2 – Trezarcoin-qt
+
+```
+cd ~
+git clone https://github.com/TrezarCoin/TrezarCoin.git trezarcoin 
+cd trezarcoin
+```
+
+`nano trezarcoin-qt.pro `
+
+
+Edit line 10 and remove this “`-DASM`”
+
+Line 10 Before
+`QMAKE_CFLAGS += -DASM -DOPT`
+
+Line 10 After 
+`QMAKE_CFLAGS += -DOPT`
+
+
+Save and close. 
+
+`qmake "USE_QRCODE=1" "USE_UPNP=1" "OPENSSL_INCLUDE_PATH=/home/pi/openssl/include" "OPENSSL_LIB_PATH=/home/pi/openssl/lib" "BDB_INCLUDE_PATH=/usr/local/BerkeleyDB.4.8/include"  "BDB_LIB_PATH=/usr/local/BerkeleyDB.4.8/lib" `
+
+`make`
+   
+ 
