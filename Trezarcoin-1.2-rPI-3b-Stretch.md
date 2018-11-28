@@ -2,7 +2,7 @@ Trezarcoin
 
 Raspberry Pi 3 model B
 
-Build guide v1.2
+Build guide v1.2 - Start from #4 if you just want to update.
 
 AcidD | ChekaZ
 
