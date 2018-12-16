@@ -1,13 +1,39 @@
 # Trezarcoin ElextrumX Server Guide 
 
+For this guide I used: 
 * Centos 7
 * Trezarcoin 1.2 
 * Python3.6 
 
-
 **_This guide assumes you are running a full node already_**
 
 _I also assume you have another user **besides** root, for this guide I use the user **“electrumx”**_
+
+
+##### Table of Contents  
+* [Intro](#Trezarcoin-ElextrumX-Server-Guide)   
+* [Firewalld+Fail2Ban](#install-firewalld--fail2ban)   
+           - [Configure fail2ban](#configure-fail2ban)  
+           - [Start up fail2ban using systemctl](#start-up-fail2ban-using-systemctl)  
+* [ElectrumX Server](#electrumx-server)   
+           - [Dependencies](#dependencies)   
+           - [Install ElectrumX server](#Install-ElectrumX-server)   
+           - [Make a db folder for your ElectrumX server](#make-a-db-folder-for-your-electrumx-server)   
+           - [Create an SSL Certificate for ElectrumX to use](#create-an-ssl-certificate-for-electrumx-to-use) 
+           - [Create a Banner file for ElectrumX server](#create-a-banner-file-for-electrumx-server)   
+           - [Create ElectrumX config file](#create-electrumx-config-file)   
+           - [Setup Systemd file for ElectrumX server](##setup-systemd-file-for-electrumx-server)   
+           - [Reload the systemctl daemon](#reload-the-systemctl-daemon)   
+           - [Start the electrumx service you created](#start-the-electrumx-service-you-created)   
+           - [Enable autostart on boot for electrumx service](#enable-autostart-on-boot-for-electrumx-service)   
+           - [Check that everything is running OK](#check-that-everything-is-running-ok)  
+           - [Open Ports for Electrum-X Server](#open-ports-for-electrum-x-server)  
+
+for more information on ElectrumX please see the official documentation here: 
+https://electrumx.readthedocs.io/en/latest/
+
+
+
 
 ## Install Firewalld + Fail2Ban
 ```
@@ -144,7 +170,7 @@ WantedBy=multi-user.target
 EOT"
 ```
 
-### Reload the systemctl daemon:
+### Reload the systemctl daemon
 ```
 sudo systemctl daemon-reload
 ```
@@ -159,7 +185,7 @@ sudo systemctl start electrumx.service
 sudo systemctl enable electrumx.service
 ```
 
-### Check that everything is running OK.
+### Check that everything is running OK
 ```
 sudo systemctl status electrumx.service
 sudo journalctl -u electrumx -f
