@@ -19,7 +19,7 @@ _I also assume you have another user **besides** root, for this guide I use the 
            - [Dependencies](#dependencies)   
            - [Install ElectrumX server](#Install-ElectrumX-server)   
            - [Make a db folder for your ElectrumX server](#make-a-db-folder-for-your-electrumx-server)   
-           - [Create an SSL Certificate for ElectrumX to use](#create-an-ssl-certificate-for-electrumx-to-use) 
+           - [Create an SSL Certificate for ElectrumX to use](#create-an-ssl-certificate-for-electrumx-to-use)     
            - [Create a Banner file for ElectrumX server](#create-a-banner-file-for-electrumx-server)   
            - [Create ElectrumX config file](#create-electrumx-config-file)   
            - [Setup Systemd file for ElectrumX server](##setup-systemd-file-for-electrumx-server)   
