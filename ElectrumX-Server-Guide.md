@@ -7,6 +7,14 @@ For this guide I used:
 
 **_This guide assumes you are running a full node already_**
 
+-----------------------------------
+**ATTENTION**
+
+You **must** have `txindex=1` in your coin daemon config file
+
+-----------------------------------
+
+
 _I also assume you have another user **besides** root, for this guide I use the user **“electrumx”**_
 
 
