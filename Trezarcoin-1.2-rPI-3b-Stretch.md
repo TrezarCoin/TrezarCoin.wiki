@@ -59,7 +59,10 @@ The below command adds the keys needed for the Debian jessie-backports.
 We also need to add the jessie-backports sources "deb-src" to our apt sources list so we can retrieve the source code.
 
 
-`echo "deb-src http://ftp.debian.org/debian jessie-backports main" | sudo tee /etc/apt/sources.list.d/jessie-backports.list`
+```
+echo "deb-src http://ftp.debian.org/debian jessie-backports main" | sudo tee /etc/apt/sources.list.d/jessie-backports.list
+
+```
 
 
 Now we can run the below command to update our lists.
